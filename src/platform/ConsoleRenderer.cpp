@@ -75,11 +75,16 @@ void ConsoleRenderer::render(const GameEngine& engine) {
         // Renderizar recuadro de Siguiente Pieza a la derecha del tablero
         if (y == 1) {
             std::cout << "    [ Next ]";
-        } else if (y >= 3 && y < 3 + next.getSize()) {
+        } else if (y >= 3 && y < 7) { // Tamaño máximo de un Tetromino (I) es 4
             std::cout << "     ";
             int nextY = y - 3;
-            for (int nx = 0; nx < next.getSize(); ++nx) {
-                Cell c = next.getCell(nx, nextY);
+            // Iterar siempre 4 espacios para asegurarnos de limpiar piezas previas mayores
+            for (int nx = 0; nx < 4; ++nx) {
+                Cell c = Cell::Empty;
+                if (nextY < next.getSize() && nx < next.getSize()) {
+                    c = next.getCell(nx, nextY);
+                }
+                
                 if (c == Cell::Empty) {
                     resetColor();
                     std::cout << " ";
@@ -90,6 +95,8 @@ void ConsoleRenderer::render(const GameEngine& engine) {
             }
         }
         
+        // Evitar que el color manche el inicio de la próxima línea o de la UI
+        resetColor(); 
         std::cout << "\n";
     }
 
