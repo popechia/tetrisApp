@@ -31,6 +31,7 @@ void ConsoleRenderer::render(const GameEngine& engine) {
     setCursorPosition(0, 0);
     const Board& board = engine.getBoard();
     const Tetromino& active = engine.getActiveTetromino();
+    const Tetromino& next = engine.getNextTetromino();
     int activeX = engine.getActiveX();
     int activeY = engine.getActiveY();
 
@@ -69,7 +70,27 @@ void ConsoleRenderer::render(const GameEngine& engine) {
             }
         }
         resetColor();
-        std::cout << "|\n"; // Borde Derecho
+        std::cout << "|"; // Borde Derecho
+
+        // Renderizar recuadro de Siguiente Pieza a la derecha del tablero
+        if (y == 1) {
+            std::cout << "    [ Next ]";
+        } else if (y >= 3 && y < 3 + next.getSize()) {
+            std::cout << "     ";
+            int nextY = y - 3;
+            for (int nx = 0; nx < next.getSize(); ++nx) {
+                Cell c = next.getCell(nx, nextY);
+                if (c == Cell::Empty) {
+                    resetColor();
+                    std::cout << " ";
+                } else {
+                    setColor(getCellColor(c));
+                    std::cout << getCellChar(c);
+                }
+            }
+        }
+        
+        std::cout << "\n";
     }
 
     // Borde Inferior

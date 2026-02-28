@@ -6,13 +6,18 @@ namespace core {
 
 GameEngine::GameEngine() 
     : m_board(Board::DEFAULT_WIDTH, Board::DEFAULT_HEIGHT),
-      m_activeTetromino(Cell::I), // Empezamos con I por defecto (podría ser random)
+      m_activeTetromino(Cell::I), // Se sobrescribe en el constructor
+      m_nextTetromino(Cell::I),   // Se sobrescribe en el constructor
       m_activeX(0),
       m_activeY(0),
       m_isGameOver(false),
       m_score(0),
       m_lines(0),
       m_level(1) {
+    // Generamos la primera "next piece" para que el primer spawn la consuma
+    int pieceType = std::rand() % 7 + 1;
+    m_nextTetromino = Tetromino(static_cast<Cell>(pieceType));
+    
     spawnTetromino();
 }
 
@@ -22,6 +27,10 @@ const Board& GameEngine::getBoard() const {
 
 const Tetromino& GameEngine::getActiveTetromino() const {
     return m_activeTetromino;
+}
+
+const Tetromino& GameEngine::getNextTetromino() const {
+    return m_nextTetromino;
 }
 
 int GameEngine::getActiveX() const {
@@ -41,9 +50,12 @@ int GameEngine::getLines() const { return m_lines; }
 int GameEngine::getLevel() const { return m_level; }
 
 void GameEngine::spawnTetromino() {
-    // Escoger pieza aleatoria
+    // Consumir la next piece
+    m_activeTetromino = m_nextTetromino;
+    
+    // Generar la nueva next piece
     int pieceType = std::rand() % 7 + 1; // 1 a 7 corresponden a I, J, L, O, S, T, Z
-    m_activeTetromino = Tetromino(static_cast<Cell>(pieceType));
+    m_nextTetromino = Tetromino(static_cast<Cell>(pieceType));
     
     // Posición inicial: centro superior
     m_activeX = m_board.getWidth() / 2 - m_activeTetromino.getSize() / 2;

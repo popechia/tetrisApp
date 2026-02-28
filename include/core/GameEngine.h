@@ -13,6 +13,7 @@ public:
 
     const Board& getBoard() const;
     const Tetromino& getActiveTetromino() const;
+    const Tetromino& getNextTetromino() const;
     
     int getActiveX() const;
     int getActiveY() const;
@@ -37,6 +38,7 @@ private:
 
     Board m_board;
     Tetromino m_activeTetromino;
+    Tetromino m_nextTetromino;
     int m_activeX;
     int m_activeY;
     bool m_isGameOver;
