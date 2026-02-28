@@ -9,7 +9,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 set(CORE_SOURCES
-    src/core/Board.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core/Board.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core/Tetromino.cpp
 )
 
 # Añadir el ejecutable principal

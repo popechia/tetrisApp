@@ -1,6 +1,7 @@
 add_executable(tetris_tests
     test_board.cpp
-    ${CMAKE_SOURCE_DIR}/${CORE_SOURCES}
+    test_tetromino.cpp
+    ${CORE_SOURCES}
 )
 
 # Enlazar con GTest y (en el futuro) las librerías del core de nuestro juego
