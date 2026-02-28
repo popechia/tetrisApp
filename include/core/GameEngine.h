@@ -25,6 +25,7 @@ public:
     bool moveDown();
     bool rotate();
     void hardDrop(); // Cae al fondo y hace lock
+    void lockTetromino(); // Fija la pieza actual al tablero y genera una nueva
 
     int getScore() const;
     int getLines() const;
@@ -32,7 +33,6 @@ public:
 
 private:
     void spawnTetromino();
-    void lockTetromino();
     bool isValidPosition(int x, int y, const Tetromino& tetromino) const;
 
     Board m_board;

@@ -41,6 +41,9 @@ int main() {
         } else if (action == InputAction::Down) {
             if (engine.moveDown()) {
                 gravityTimer.reset(); // Evitar doble bajada justo tras mover manual
+            } else {
+                engine.lockTetromino(); // Tocó el suelo forzado
+                gravityTimer.reset();
             }
         } else if (action == InputAction::HardDrop) {
             engine.hardDrop();
@@ -49,7 +52,9 @@ int main() {
 
         // 2. Procesar Gravedad (Tick basado en tiempo)
         if (gravityTimer.tick()) {
-            engine.moveDown();
+            if (!engine.moveDown()) {
+                engine.lockTetromino(); // Tocó el suelo por inercia
+            }
             
             // Ajustar la velocidad basada en el nivel para darle dificultad
             int level = engine.getLevel();
