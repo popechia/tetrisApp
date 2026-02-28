@@ -12,12 +12,19 @@ set(CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core/Board.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core/Tetromino.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core/GameEngine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core/Timer.cpp
+)
+
+set(PLATFORM_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/ConsoleInput.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/ConsoleRenderer.cpp
 )
 
 # Añadir el ejecutable principal
 add_executable(tetris_app
     src/main.cpp
     ${CORE_SOURCES}
+    ${PLATFORM_SOURCES}
 )
 
 # Configuración de Google Test
