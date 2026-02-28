@@ -1,6 +1,7 @@
 add_executable(tetris_tests
     test_board.cpp
     test_tetromino.cpp
+    test_game.cpp
     ${CORE_SOURCES}
 )
 

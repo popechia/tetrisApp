@@ -11,6 +11,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 set(CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core/Board.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core/Tetromino.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core/GameEngine.cpp
 )
 
 # Añadir el ejecutable principal

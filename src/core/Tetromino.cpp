@@ -42,18 +42,34 @@ void Tetromino::initializeShape() {
             };
             break;
         case Cell::T:
+            m_size = 3;
+            m_shape = std::vector<std::vector<Cell>>(m_size, std::vector<Cell>(m_size, Cell::Empty));
+            m_shape[0] = {Cell::Empty, Cell::T, Cell::Empty};
+            m_shape[1] = {Cell::T,     Cell::T, Cell::T    };
+            break;
         case Cell::J:
+            m_size = 3;
+            m_shape = std::vector<std::vector<Cell>>(m_size, std::vector<Cell>(m_size, Cell::Empty));
+            m_shape[0] = {Cell::J,     Cell::Empty, Cell::Empty};
+            m_shape[1] = {Cell::J,     Cell::J,     Cell::J    };
+            break;
         case Cell::L:
+            m_size = 3;
+            m_shape = std::vector<std::vector<Cell>>(m_size, std::vector<Cell>(m_size, Cell::Empty));
+            m_shape[0] = {Cell::Empty, Cell::Empty, Cell::L};
+            m_shape[1] = {Cell::L,     Cell::L,     Cell::L};
+            break;
         case Cell::S:
+            m_size = 3;
+            m_shape = std::vector<std::vector<Cell>>(m_size, std::vector<Cell>(m_size, Cell::Empty));
+            m_shape[0] = {Cell::Empty, Cell::S,     Cell::S    };
+            m_shape[1] = {Cell::S,     Cell::S,     Cell::Empty};
+            break;
         case Cell::Z:
             m_size = 3;
-            // Por ahora rellenamos un shape básico para pasar el test
-            // Las demás formas exactas de 3x3 se harán en el test posterior
             m_shape = std::vector<std::vector<Cell>>(m_size, std::vector<Cell>(m_size, Cell::Empty));
-            if (m_type == Cell::T) {
-                m_shape[0] = {Cell::Empty, Cell::T, Cell::Empty};
-                m_shape[1] = {Cell::T,     Cell::T, Cell::T    };
-            }
+            m_shape[0] = {Cell::Z,     Cell::Z,     Cell::Empty};
+            m_shape[1] = {Cell::Empty, Cell::Z,     Cell::Z    };
             break;
         default:
             m_size = 0;
