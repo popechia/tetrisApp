@@ -42,32 +42,32 @@ TEST(BoardTest, PositionValidation) {
 
 TEST(BoardTest, LineDetectionAndClearing) {
     tetris::core::Board board(5, 5); // Tablero más pequeño para testear rápido
-    // Llenar la primera línea (y=0)
+    // Llenar la última línea (fondo, y=4)
     for (int x = 0; x < 5; ++x) {
-        board.setCell(x, 0, tetris::core::Cell::I);
+        board.setCell(x, 4, tetris::core::Cell::I);
     }
     // Llenar la línea y=2
     for (int x = 0; x < 5; ++x) {
         board.setCell(x, 2, tetris::core::Cell::J);
     }
-    // Dejar una semi-llena en y=1
-    board.setCell(0, 1, tetris::core::Cell::O);
-    board.setCell(1, 1, tetris::core::Cell::O);
+    // Dejar una semi-llena en y=3
+    board.setCell(0, 3, tetris::core::Cell::O);
+    board.setCell(1, 3, tetris::core::Cell::O);
 
-    EXPECT_TRUE(board.isLineFull(0));
-    EXPECT_FALSE(board.isLineFull(1));
+    EXPECT_TRUE(board.isLineFull(4));
+    EXPECT_FALSE(board.isLineFull(3));
     EXPECT_TRUE(board.isLineFull(2));
 
     int linesCleared = board.clearFullLines();
     EXPECT_EQ(linesCleared, 2);
 
-    // Tras limpiar, la que estaba en y=1 debe haber colapsado a y=0
-    EXPECT_EQ(board.getCell(0, 0), tetris::core::Cell::O);
-    EXPECT_EQ(board.getCell(1, 0), tetris::core::Cell::O);
-    EXPECT_EQ(board.getCell(2, 0), tetris::core::Cell::Empty);
+    // Tras limpiar, la que estaba en y=3 debe haber colapsado al fondo en y=4
+    EXPECT_EQ(board.getCell(0, 4), tetris::core::Cell::O);
+    EXPECT_EQ(board.getCell(1, 4), tetris::core::Cell::O);
+    EXPECT_EQ(board.getCell(2, 4), tetris::core::Cell::Empty);
 
-    // Y las que estaban arriba (y=3, y=4) deben ser Empty (que bajaron a y=1 e y=2)
-    for (int y = 1; y < 5; ++y) {
+    // Y todas las líneas superiores (de y=0 a y=3) deben estar vacías
+    for (int y = 0; y < 4; ++y) {
         for (int x = 0; x < 5; ++x) {
             EXPECT_EQ(board.getCell(x, y), tetris::core::Cell::Empty);
         }

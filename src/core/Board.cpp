@@ -45,19 +45,22 @@ bool Board::isLineFull(int y) const {
 int Board::clearFullLines() {
     int linesCleared = 0;
     
-    // Recorremos desde abajo hacia arriba
-    for (int y = 0; y < m_height; ++y) {
+    // Recorremos el tablero (usualmente de arriba a abajo, pero para limpieza
+    // es más sencillo desde abajo hacia arriba para no saltar índices)
+    for (int y = m_height - 1; y >= 0; --y) {
         if (isLineFull(y)) {
             linesCleared++;
-            // Eliminar esta línea y desplazar las superiores hacia abajo
-            for (int dropY = y; dropY < m_height - 1; ++dropY) {
-                m_grid[dropY] = m_grid[dropY + 1];
+            
+            // Eliminar esta línea y desplazar todas las supeariores hacia *abajo*
+            // dropY va desde la línea llena 'y' hacia arriba (0)
+            for (int dropY = y; dropY > 0; --dropY) {
+                m_grid[dropY] = m_grid[dropY - 1]; // Toma la de arriba y ponla abajo
             }
             // La línea más alta ahora debe ser reiniciada a un estado vacío (Empty)
-            m_grid[m_height - 1] = std::vector<Cell>(m_width, Cell::Empty);
+            m_grid[0] = std::vector<Cell>(m_width, Cell::Empty);
             
-            // Re-evaluar esta misma y, ya que una nueva línea bajó a este índice
-            y--; 
+            // Re-evaluar esta misma coordenada Y, ya que una nueva línea bajó a este índice
+            y++; 
         }
     }
     
