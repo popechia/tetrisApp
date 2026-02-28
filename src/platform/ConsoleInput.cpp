@@ -24,16 +24,13 @@ void ConsoleInput::init() {
     
     // Desactivar buffer por líneas y echo de caracteres
     modifiedTermios.c_lflag &= ~(ICANON | ECHO);
-    modifiedTermios.c_cc[VMIN] = 1;
+    // VMIN=0 y VTIME=0 asegura read() no bloqueante a nivel de termios
+    modifiedTermios.c_cc[VMIN] = 0; 
     modifiedTermios.c_cc[VTIME] = 0;
     
     // Aplicar configuración
     tcsetattr(STDIN_FILENO, TCSANOW, &modifiedTermios);
     
-    // Hacer modo no bloqueante
-    int flags = fcntl(STDIN_FILENO, F_GETFL, 0);
-    fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK);
-
     m_isInitialized = true;
 }
 
@@ -42,11 +39,12 @@ InputAction ConsoleInput::pollInput() {
 
     char c;
     if (read(STDIN_FILENO, &c, 1) > 0) {
-        // En Linux las flechas mandan 3 bytes empezando por escape (27), luego 91, luego A/B/C/D.
-        if (c == 27) { // Escape
+        if (c == 27) { // Escape o inicio de secuencia ANSI
             char seq[2];
-            if (read(STDIN_FILENO, &seq[0], 1) == 0) return InputAction::Quit; // Solo Escape = Quit? Pongamos Q para quit por si acaso.
-            if (read(STDIN_FILENO, &seq[1], 1) == 0) return InputAction::None;
+            // Las secuencias ANSI envían todos sus bytes de golpe. Si leemos inmediatamente
+            // y hay más cosas en el buffer, es una flecha. Si no, es la tecla Escape.
+            if (read(STDIN_FILENO, &seq[0], 1) <= 0) return InputAction::Quit; // Solo Escape
+            if (read(STDIN_FILENO, &seq[1], 1) <= 0) return InputAction::None;
             
             if (seq[0] == '[') {
                 switch (seq[1]) {
