@@ -1,0 +1,21 @@
+# Build y dependencias
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+_deps/
+
+# Archivos de SO
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Binarios locales
+tetris_app
+tetris_tests
